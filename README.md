@@ -1,5 +1,7 @@
 # Barangay Information System
 
+[![CI](https://github.com/leacepriano21-tech/barangay-information-system/actions/workflows/ci.yml/badge.svg)](https://github.com/leacepriano21-tech/barangay-information-system/actions/workflows/ci.yml)
+
 A web app for barangay staff to keep resident and household records, see population statistics at a glance, and issue printable barangay certificates.
 
 ## About
@@ -75,6 +77,8 @@ To change a password, run `npm run hash-password`, type the new password, and pa
 | `npm test`              | Run the unit tests with `node:test`                                  |
 | `npm run seed`          | Reset `data/*.json` to the demo data in `data/seed/`                 |
 | `npm run hash-password` | Print a salted scrypt hash for a new password                        |
+
+GitHub Actions runs `npm run lint`, `npm test` and `npm run build` on Node 22 and 24 for every push to `main` and every pull request ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
 ## Project structure
 
