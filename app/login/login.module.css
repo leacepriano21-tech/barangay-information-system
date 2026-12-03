@@ -1,0 +1,94 @@
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 32px 16px;
+  background: radial-gradient(circle at top left, #1f4e8c, var(--color-navy) 60%);
+}
+
+.panel {
+  display: grid;
+  width: 100%;
+  max-width: 880px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 30%);
+}
+
+.intro {
+  padding: 32px 28px;
+  background: var(--color-surface-muted);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.intro h1 {
+  margin-top: 16px;
+  font-size: 1.5rem;
+}
+
+.place {
+  margin-top: 6px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.features {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.features li::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+
+.formSide {
+  padding: 32px 28px;
+}
+
+.formSide h2 {
+  font-size: 1.35rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.note {
+  margin-top: 20px;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 760px) {
+  .panel {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .intro {
+    padding: 44px 40px;
+    border-bottom: 0;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .formSide {
+    padding: 44px 40px;
+  }
+}

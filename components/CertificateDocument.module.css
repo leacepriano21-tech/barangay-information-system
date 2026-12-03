@@ -1,0 +1,175 @@
+/* An A4 sheet on screen; the bare page when printed. */
+.paper {
+  max-width: 210mm;
+  min-height: 270mm;
+  margin: 0 auto;
+  padding: 18mm 20mm;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  color: #111;
+  font-family: var(--font-serif);
+  font-size: 12pt;
+  line-height: 1.6;
+}
+
+.letterhead {
+  display: grid;
+  grid-template-columns: 76px 1fr 76px;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 3px double #10284a;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.barangay {
+  margin-top: 4px;
+  font-size: 15pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.office {
+  font-style: italic;
+}
+
+.title {
+  margin: 32px 0 24px;
+  font-size: 20pt;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.body p {
+  margin-bottom: 14px;
+  text-align: justify;
+  text-indent: 3em;
+}
+
+.body .salutation {
+  font-weight: 700;
+  text-indent: 0;
+}
+
+.signatures {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.applicant {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.thumbmark {
+  display: grid;
+  place-items: center;
+  width: 90px;
+  height: 100px;
+  border: 1px solid #555;
+  font-size: 8pt;
+  color: #555;
+  text-align: center;
+}
+
+.signatureLine,
+.official {
+  min-width: 220px;
+  padding-top: 4px;
+  border-top: 1px solid #111;
+  text-align: center;
+}
+
+.signatureLine {
+  font-size: 10pt;
+}
+
+.officialName {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: 32px;
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  color: #444;
+}
+
+.footer dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin: 0 0 6px;
+}
+
+.footer dl div {
+  display: flex;
+  gap: 6px;
+}
+
+.footer dt {
+  font-weight: 700;
+}
+
+.footer dd {
+  margin: 0;
+}
+
+.footer p {
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .paper {
+    min-height: 0;
+    padding: 24px 18px;
+    font-size: 11pt;
+  }
+
+  .letterhead {
+    grid-template-columns: 56px 1fr;
+  }
+
+  .letterhead svg {
+    width: 56px;
+    height: 56px;
+  }
+
+  .spacer {
+    display: none;
+  }
+
+  .signatures {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media print {
+  .paper {
+    max-width: none;
+    /* Shorter than the printable area on purpose, so rounding never spills onto a second page. */
+    min-height: 250mm;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .letterhead {
+    print-color-adjust: exact;
+  }
+}

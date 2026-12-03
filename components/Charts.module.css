@@ -1,0 +1,86 @@
+.bars {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr 5.5rem;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.label {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.track {
+  height: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #edf1f6;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 999px;
+}
+
+.value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.percent {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.split {
+  display: flex;
+  height: 28px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: #edf1f6;
+}
+
+.legend {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legendLabel {
+  min-width: 4rem;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+@media print {
+  .fill,
+  .split span,
+  .swatch {
+    print-color-adjust: exact;
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "U-001",
+    "username": "admin",
+    "name": "Demo Admin",
+    "role": "admin",
+    "passwordHash": "scrypt$482e690befa603c7ab66a2241bd943b4$36ce30a48da9274760eced3828f1b0d4ba05234cc1eb386e8d4d86a37ea08cb06e3af6eec5d45a987f5dd2b9feb1dada9e6d57b5cc115fb084792d1aef1d5313"
+  },
+  {
+    "id": "U-002",
+    "username": "staff",
+    "name": "Demo Staff",
+    "role": "staff",
+    "passwordHash": "scrypt$e4c3532b2b49961fa7c9eddea39d4644$ce8455e50cfd4eb568f562cd31141ebb53968f09d316c24bf3d0d8fac0e6bd10445fae916c370c3b28d227a9cca33b40bbc9eeb6bb89931420071f20e020fc3f"
+  }
+]

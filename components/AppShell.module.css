@@ -1,0 +1,210 @@
+.shell {
+  min-height: 100vh;
+}
+
+/* Top bar with the menu button: phones and tablets only */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 16px;
+  background: var(--color-navy);
+  color: #fff;
+}
+
+.topbarTitle {
+  font-weight: 700;
+}
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.topbar :focus-visible,
+.sidebar :focus-visible {
+  outline-color: var(--color-gold);
+}
+
+/* Sidebar: an off-canvas drawer below the top bar by default, fixed in place on wide screens */
+.sidebar {
+  position: fixed;
+  inset: 56px auto 0 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  max-width: 85vw;
+  overflow-y: auto;
+  background: var(--color-navy);
+  color: #c9d6ea;
+  transform: translateX(-100%);
+  /* hidden also removes the closed drawer's links from the tab order */
+  visibility: hidden;
+  transition: transform 0.2s ease, visibility 0.2s;
+}
+
+.sidebar.open {
+  transform: none;
+  visibility: visible;
+  box-shadow: var(--shadow-md);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 18px;
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  color: #fff;
+}
+
+.brand strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.brand small {
+  display: block;
+  font-size: 0.8rem;
+  color: #a9bad3;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 12px 10px;
+  list-style: none;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: #c9d6ea;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navLink:hover {
+  background: rgb(255 255 255 / 8%);
+  color: #fff;
+}
+
+.navLink.active {
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+  box-shadow: inset 3px 0 0 var(--color-gold);
+}
+
+.account {
+  margin-top: auto;
+  padding: 16px 18px 20px;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+}
+
+.accountName {
+  display: block;
+  color: #fff;
+  font-weight: 600;
+}
+
+.role {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.signOut {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.signOut:hover:not(:disabled) {
+  background: rgb(255 255 255 / 8%);
+}
+
+.signOut:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 56px 0 0;
+  z-index: 35;
+  background: rgb(10 20 35 / 50%);
+}
+
+.main {
+  max-width: 1200px;
+  padding: 24px 16px 48px;
+}
+
+.main:focus {
+  outline: none;
+}
+
+@media (min-width: 960px) {
+  .topbar,
+  .backdrop {
+    display: none;
+  }
+
+  .sidebar {
+    top: 0;
+    transform: none;
+    visibility: visible;
+    box-shadow: none;
+    transition: none;
+  }
+
+  .main {
+    margin-left: var(--sidebar-width);
+    padding: 32px 40px 56px;
+  }
+}
+
+@media print {
+  .topbar,
+  .sidebar,
+  .backdrop {
+    display: none;
+  }
+
+  .main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+}
