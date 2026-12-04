@@ -1,8 +1,8 @@
 import PageHeader from '@/components/PageHeader';
 import ResidentForm from '@/components/ResidentForm';
 import { todayISO } from '@/lib/age';
+import { listHouseholdSummaries } from '@/lib/dal';
 import { toHouseholdOptions } from '@/lib/households';
-import { listHouseholdSummaries } from '@/lib/store/households';
 
 export const metadata = { title: 'Add resident' };
 

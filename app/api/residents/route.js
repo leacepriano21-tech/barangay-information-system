@@ -1,6 +1,6 @@
 import { calculateAge, todayISO } from '@/lib/age';
 import { authorize } from '@/lib/auth';
-import { jsonError, readJsonBody } from '@/lib/http';
+import { jsonError, readJsonBody, rejectCrossSiteRequest } from '@/lib/http';
 import { parseResidentFilters, queryResidents } from '@/lib/residents';
 import { createResident, listResidents } from '@/lib/store/residents';
 
@@ -20,6 +20,9 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
+  const forged = rejectCrossSiteRequest(request);
+  if (forged) return forged;
+
   const { response } = await authorize();
   if (response) return response;
 

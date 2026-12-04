@@ -1,10 +1,9 @@
 import { notFound } from 'next/navigation';
 import PageHeader from '@/components/PageHeader';
 import ResidentForm from '@/components/ResidentForm';
+import { getResident, listHouseholdSummaries } from '@/lib/dal';
 import { fullName } from '@/lib/format';
 import { toHouseholdOptions } from '@/lib/households';
-import { listHouseholdSummaries } from '@/lib/store/households';
-import { getResident } from '@/lib/store/residents';
 
 export const metadata = { title: 'Edit resident' };
 

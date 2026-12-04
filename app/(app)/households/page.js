@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
+import { listHouseholdSummaries } from '@/lib/dal';
 import { listName } from '@/lib/format';
-import { listHouseholdSummaries } from '@/lib/store/households';
 
 export const metadata = { title: 'Households' };
 

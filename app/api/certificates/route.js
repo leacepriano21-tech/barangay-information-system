@@ -1,5 +1,5 @@
 import { authorize } from '@/lib/auth';
-import { jsonError, readJsonBody } from '@/lib/http';
+import { jsonError, readJsonBody, rejectCrossSiteRequest } from '@/lib/http';
 import { issueCertificate, listCertificates } from '@/lib/store/certificates';
 
 // GET /api/certificates?residentId=R-0001&limit=10
@@ -17,6 +17,9 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
+  const forged = rejectCrossSiteRequest(request);
+  if (forged) return forged;
+
   const { user, response } = await authorize();
   if (response) return response;
 

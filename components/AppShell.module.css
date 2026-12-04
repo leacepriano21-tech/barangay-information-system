@@ -159,6 +159,12 @@
   cursor: wait;
 }
 
+.signOutError {
+  margin-top: 10px;
+  padding: 8px 10px;
+  font-size: 0.8125rem;
+}
+
 .backdrop {
   position: fixed;
   inset: 56px 0 0;

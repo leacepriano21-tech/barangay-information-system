@@ -1,6 +1,8 @@
 // Runs before every matched request (Next.js 16 renamed "middleware" to "proxy").
-// It turns away requests without a valid session; route handlers still check roles themselves.
-import { NextResponse } from 'next/server';
+// It turns away requests without a valid session. It is the first line of defence only: route
+// handlers check the session and role themselves, and pages read data through lib/dal.js.
+// "next/server.js" (with the extension) so node:test can load this file without a bundler.
+import { NextResponse } from 'next/server.js';
 import { SESSION_COOKIE, getSessionSecret, verifySession } from './lib/session.js';
 
 const PUBLIC_PATHS = new Set(['/login', '/api/auth/login', '/api/auth/logout']);

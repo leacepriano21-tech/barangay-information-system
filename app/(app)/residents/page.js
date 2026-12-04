@@ -5,10 +5,9 @@ import ResidentBadges from '@/components/ResidentBadges';
 import ResidentFilters from '@/components/ResidentFilters';
 import { calculateAge, todayISO } from '@/lib/age';
 import { PAGE_SIZE } from '@/lib/constants';
+import { listHouseholds, listResidents } from '@/lib/dal';
 import { fullName, listName, yesNo } from '@/lib/format';
 import { parseResidentFilters, queryResidents } from '@/lib/residents';
-import { listHouseholds } from '@/lib/store/households';
-import { listResidents } from '@/lib/store/residents';
 
 export const metadata = { title: 'Residents' };
 

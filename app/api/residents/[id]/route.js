@@ -1,7 +1,7 @@
 import { calculateAge } from '@/lib/age';
 import { authorize } from '@/lib/auth';
 import { ROLES } from '@/lib/constants';
-import { jsonError, readJsonBody } from '@/lib/http';
+import { jsonError, readJsonBody, rejectCrossSiteRequest } from '@/lib/http';
 import { deleteResident, getResident, updateResident } from '@/lib/store/residents';
 
 const NOT_FOUND = 'Resident not found.';
@@ -18,6 +18,9 @@ export async function GET(request, { params }) {
 }
 
 export async function PUT(request, { params }) {
+  const forged = rejectCrossSiteRequest(request);
+  if (forged) return forged;
+
   const { response } = await authorize();
   if (response) return response;
 
@@ -34,6 +37,9 @@ export async function PUT(request, { params }) {
 
 // Only administrators may delete records.
 export async function DELETE(request, { params }) {
+  const forged = rejectCrossSiteRequest(request, { hasBody: false });
+  if (forged) return forged;
+
   const { response } = await authorize(ROLES.ADMIN);
   if (response) return response;
 

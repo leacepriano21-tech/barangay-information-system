@@ -34,6 +34,7 @@ export default function AppShell({ user, children }) {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState('');
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -48,9 +49,23 @@ export default function AppShell({ user, children }) {
     setMenuOpen(false);
   }
 
+  // The session cookie is only cleared when the server answers, so a failure must not look like success.
   async function handleSignOut() {
     setSigningOut(true);
-    await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
+    setSignOutError('');
+    try {
+      const response = await fetch('/api/auth/logout', { method: 'POST' });
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        setSignOutError(data.error ?? 'Sign-out failed. Please try again.');
+        setSigningOut(false);
+        return;
+      }
+    } catch {
+      setSignOutError('Could not reach the server, so you are still signed in. Try again.');
+      setSigningOut(false);
+      return;
+    }
     router.replace('/login');
     router.refresh();
   }
@@ -117,6 +132,11 @@ export default function AppShell({ user, children }) {
             <SignOutIcon />
             {signingOut ? 'Signing out…' : 'Sign out'}
           </button>
+          {signOutError && (
+            <p className={`alert alert-error ${styles.signOutError}`} role="alert">
+              {signOutError}
+            </p>
+          )}
         </div>
       </aside>
 

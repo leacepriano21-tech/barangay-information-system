@@ -1,5 +1,5 @@
 import { startSession } from '@/lib/auth';
-import { jsonError, readJsonBody } from '@/lib/http';
+import { jsonError, readJsonBody, rejectCrossSiteRequest } from '@/lib/http';
 import { hashPassword, verifyPassword } from '@/lib/password';
 import { findUserByUsername } from '@/lib/store/users';
 
@@ -12,6 +12,10 @@ function getDecoyHash() {
 }
 
 export async function POST(request) {
+  // Also stops another site from signing a visitor in to an account of its choosing.
+  const forged = rejectCrossSiteRequest(request);
+  if (forged) return forged;
+
   const body = await readJsonBody(request);
   const username = typeof body?.username === 'string' ? body.username.trim() : '';
   const password = typeof body?.password === 'string' ? body.password : '';

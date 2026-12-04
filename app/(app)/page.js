@@ -3,10 +3,9 @@ import PageHeader from '@/components/PageHeader';
 import StatCard from '@/components/StatCard';
 import { todayISO } from '@/lib/age';
 import { BARANGAY } from '@/lib/constants';
+import { listHouseholds, listResidents } from '@/lib/dal';
 import { formatDate } from '@/lib/format';
 import { computeDashboardStats } from '@/lib/stats';
-import { listHouseholds } from '@/lib/store/households';
-import { listResidents } from '@/lib/store/residents';
 
 export const metadata = { title: 'Dashboard' };
 

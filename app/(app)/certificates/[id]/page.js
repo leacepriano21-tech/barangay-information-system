@@ -3,8 +3,8 @@ import CertificateDocument from '@/components/CertificateDocument';
 import PageHeader from '@/components/PageHeader';
 import PrintButton from '@/components/PrintButton';
 import { CERTIFICATE_TYPES } from '@/lib/constants';
+import { getCertificate } from '@/lib/dal';
 import { formatDateTime } from '@/lib/format';
-import { getCertificate } from '@/lib/store/certificates';
 
 export async function generateMetadata({ params }) {
   const { id } = await params;

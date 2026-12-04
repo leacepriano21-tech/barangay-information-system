@@ -2,9 +2,8 @@ import Link from 'next/link';
 import CertificateForm from '@/components/CertificateForm';
 import PageHeader from '@/components/PageHeader';
 import { CERTIFICATE_TYPES } from '@/lib/constants';
+import { listCertificates, listResidents } from '@/lib/dal';
 import { formatDateTime, listName } from '@/lib/format';
-import { listCertificates } from '@/lib/store/certificates';
-import { listResidents } from '@/lib/store/residents';
 
 export const metadata = { title: 'Certificates' };
 

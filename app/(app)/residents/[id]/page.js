@@ -3,12 +3,10 @@ import { notFound } from 'next/navigation';
 import DeleteResidentButton from '@/components/DeleteResidentButton';
 import PageHeader from '@/components/PageHeader';
 import { calculateAge } from '@/lib/age';
-import { getSessionUser, isAdmin } from '@/lib/auth';
+import { isAdmin, requireUser } from '@/lib/auth';
 import { CERTIFICATE_TYPES } from '@/lib/constants';
+import { getResident, listCertificates, listHouseholds } from '@/lib/dal';
 import { formatDate, formatDateTime, fullName, yesNo } from '@/lib/format';
-import { listCertificates } from '@/lib/store/certificates';
-import { listHouseholds } from '@/lib/store/households';
-import { getResident } from '@/lib/store/residents';
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
@@ -20,7 +18,7 @@ export default async function ResidentPage({ params }) {
   const { id } = await params;
   const [resident, user, households, certificates] = await Promise.all([
     getResident(id),
-    getSessionUser(),
+    requireUser(),
     listHouseholds(),
     listCertificates({ residentId: id }),
   ]);

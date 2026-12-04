@@ -3,8 +3,8 @@ import { notFound } from 'next/navigation';
 import PageHeader from '@/components/PageHeader';
 import ResidentBadges from '@/components/ResidentBadges';
 import { calculateAge, todayISO } from '@/lib/age';
+import { getHouseholdSummary } from '@/lib/dal';
 import { formatDate, fullName, listName } from '@/lib/format';
-import { getHouseholdSummary } from '@/lib/store/households';
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
