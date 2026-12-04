@@ -12,6 +12,9 @@ next-env.d.ts
 .env*
 !.env.example
 
+# working data, created from data/seed/ on first run (it may hold real records, so never commit it)
+/data/*.json
+
 # temporary files left by an interrupted data write
 /data/*.tmp
 

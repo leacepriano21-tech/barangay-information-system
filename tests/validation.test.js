@@ -79,6 +79,14 @@ describe('validateResident', () => {
     assert.equal(check(validResident({ lastName: 'Peña-Santos' })).valid, true);
   });
 
+  it('accepts straight and typographic apostrophes in names', () => {
+    assert.equal(check(validResident({ lastName: "D'Souza" })).valid, true);
+    const curly = check(validResident({ lastName: 'D’Souza', firstName: 'Ma’ayan' }));
+    assert.equal(curly.valid, true);
+    assert.equal(curly.value.lastName, 'D’Souza');
+    assert.ok(check(validResident({ lastName: '’Souza' })).errors.lastName, 'must start with a letter');
+  });
+
   it('requires an existing household, or "new"', () => {
     assert.match(check(validResident({ householdId: 'HH-999' })).errors.householdId, /does not exist/);
     const result = check(validResident({ householdId: 'new', isHead: false }));
