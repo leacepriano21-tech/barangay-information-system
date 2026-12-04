@@ -24,7 +24,7 @@ All names, addresses and phone numbers in the demo data are made up.
 - [Next.js 16](https://nextjs.org/) (App Router) and React 19, in JavaScript
 - Plain CSS: one global stylesheet with design tokens, plus CSS Modules for components
 - Next.js route handlers (`app/api/...`) as a small JSON REST API
-- JSON files in `data/` for storage, written atomically (temporary file, then rename)
+- JSON files in `data/` for storage, written atomically (temporary files, then renames)
 - Node's built-in `crypto` for authentication (`scrypt` password hashing, HMAC-SHA256 signed session cookie)
 - Node's built-in test runner (`node:test`) for unit tests, ESLint with `eslint-config-next`
 
@@ -42,9 +42,15 @@ cp .env.example .env.local
 npm run dev
 ```
 
-On Windows PowerShell, use `Copy-Item .env.example .env.local` for the second step.
+On Windows PowerShell, use `Copy-Item .env.example .env.local` for the `cp` step.
 
-Open <http://localhost:3000> and sign in with one of the demo accounts below. Before showing the app to anyone else, open `.env.local` and set `SESSION_SECRET` to a long random string (the file explains how to generate one).
+Open <http://localhost:3000> and sign in with one of the demo accounts below. On first run the app creates its working data files (`data/*.json`) from the demo data in `data/seed/`.
+
+`SESSION_SECRET` in `.env.local` signs the session cookies. In development it can stay empty: the server then makes a random secret each time it starts (and prints a warning), so everyone is signed out when it restarts. To keep sessions across restarts, and always for production, generate a secret and paste it after `SESSION_SECRET=` in `.env.local`:
+
+```bash
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
 
 To run the production build instead:
 
@@ -53,7 +59,11 @@ npm run build
 npm run start
 ```
 
-To put the demo data back the way it was, run `npm run seed`.
+The production server refuses to serve requests (every request fails with a server error and the log says why) until `SESSION_SECRET` is set to at least 32 characters that are not an example value from this repository. The build itself needs no secret.
+
+To put the demo data back the way it was, stop the server and run `npm run seed`.
+
+> **Upgrading from an older clone?** `data/*.json` used to be tracked by git and no longer is. Copy your `data/*.json` files somewhere safe before `git pull` (git removes the tracked copies), then copy them back. Ids handed out from then on are never reused.
 
 ## Demo accounts
 
@@ -64,7 +74,7 @@ To put the demo data back the way it was, run `npm run seed`.
 | `admin`  | `Admin@2026` | admin | Everything, including deleting residents                              |
 | `staff`  | `Staff@2026` | staff | View, add and edit residents; view households; issue certificates; no deleting |
 
-To change a password, run `npm run hash-password`, type the new password, and paste the printed hash into the `passwordHash` field of `data/users.json` (and `data/seed/users.json` if `npm run seed` should keep it).
+To change a password, run `npm run hash-password`, type the new password, and paste the printed hash into the `passwordHash` field of `data/users.json` (created on first run; also change `data/seed/users.json` if `npm run seed` should keep it).
 
 ## Available scripts
 
@@ -74,8 +84,8 @@ To change a password, run `npm run hash-password`, type the new password, and pa
 | `npm run build`         | Create a production build                                            |
 | `npm run start`         | Serve the production build                                           |
 | `npm run lint`          | Lint the project with ESLint                                         |
-| `npm test`              | Run the unit tests with `node:test`                                  |
-| `npm run seed`          | Reset `data/*.json` to the demo data in `data/seed/`                 |
+| `npm test`              | Run the 99 tests with `node:test` (no server or build needed)        |
+| `npm run seed`          | Reset `data/*.json` to the demo data in `data/seed/` and clear the id counters |
 | `npm run hash-password` | Print a salted scrypt hash for a new password                        |
 
 GitHub Actions runs `npm run lint`, `npm test` and `npm run build` on Node 22 and 24 for every push to `main` and every pull request ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
@@ -86,7 +96,7 @@ GitHub Actions runs `npm run lint`, `npm test` and `npm run build` on Node 22 an
 barangay-information-system/
 ├── app/
 │   ├── (app)/                  # signed-in pages, wrapped in the sidebar layout
-│   │   ├── layout.js           # checks the session, renders AppShell
+│   │   ├── layout.js           # loads the signed-in user, renders AppShell
 │   │   ├── page.js             # dashboard (/)
 │   │   ├── not-found.js
 │   │   ├── residents/          # list, new, [id] profile, [id]/edit
@@ -109,21 +119,22 @@ barangay-information-system/
 │   ├── age.js                  # dates, age calculation, age groups
 │   ├── auth.js                 # session helpers for pages and route handlers
 │   ├── constants.js            # puroks, civil statuses, certificate types, placeholder officials
+│   ├── dal.js                  # data reads for pages, each one checks the session first
 │   ├── format.js               # names and dates for display
-│   ├── households.js           # head-of-household rules
-│   ├── http.js                 # JSON error responses, safe redirects
-│   ├── ids.js                  # sequential ids such as R-0027
+│   ├── households.js           # head-of-household rules, repair of broken links
+│   ├── http.js                 # JSON errors, role check, CSRF check, safe redirects
+│   ├── ids.js                  # sequential ids such as R-0027, never reused
 │   ├── password.js             # scrypt hash / verify
 │   ├── residents.js            # search, filters, pagination
 │   ├── session.js              # signed session tokens
 │   ├── stats.js                # dashboard numbers
 │   └── validation.js           # resident and certificate validation (shared by forms and API)
 ├── data/
-│   ├── seed/                   # demo data used by `npm run seed`
-│   └── *.json                  # working data read and written by the app
+│   ├── seed/                   # demo data, copied on first run and by `npm run seed`
+│   └── *.json                  # working data and id counters (not in git)
 ├── scripts/                    # seed.js, hash-password.js
-├── tests/                      # node:test unit tests for lib/
-├── proxy.js                    # blocks every request without a valid session
+├── tests/                      # node:test tests for lib/, the JSON store and proxy.js
+├── proxy.js                    # turns away every request without a valid session
 ├── .env.example
 ├── eslint.config.mjs
 ├── jsconfig.json
@@ -135,7 +146,19 @@ Files in `lib/` import each other with relative paths and `.js` extensions, so t
 
 ## How authentication and roles work
 
-Passwords are stored as salted `scrypt` hashes, never in plain text. Signing in sets an `httpOnly`, `SameSite=Lax` cookie that holds the user's id, name and role plus an HMAC-SHA256 signature made with `SESSION_SECRET`; changing any part of the cookie invalidates it, and it expires after 8 hours. `proxy.js` (the Next.js 16 name for middleware) turns away every request without a valid session (401 for the API, a redirect to `/login` for pages), and each route handler checks the session again and the role where it matters: `DELETE /api/residents/:id` answers 403 for anyone who is not an admin.
+Passwords are stored as salted `scrypt` hashes, never in plain text. Signing in sets an `httpOnly`, `SameSite=Lax` cookie that holds the user's id, name and role plus an HMAC-SHA256 signature made with `SESSION_SECRET`; changing any part of the cookie (for example a staff cookie edited to say `admin`) invalidates it, and it expires after 8 hours.
+
+The session is checked in three places, so no single one has to be perfect:
+
+1. `proxy.js` (the Next.js 16 name for middleware) turns away every request without a valid session: 401 for the API, a redirect to `/login` for pages.
+2. Each route handler checks the session again, and the role where it matters: `DELETE /api/residents/:id` answers 403 for anyone who is not an admin.
+3. Pages read data only through `lib/dal.js`, which checks the session before every read. A layout is not rendered again on client-side navigation, so the `(app)` layout's check alone would not be enough if the proxy or its matcher ever changed. ESLint stops pages from importing `lib/store/` directly.
+
+Other safeguards:
+
+- **Session secret.** In production the server refuses to work while `SESSION_SECRET` is missing, shorter than 32 characters, or an example value from this repository; in development it falls back to a random per-process secret, never to a published value.
+- **Cross-site requests.** Every API request that changes data must come from the app's own host (the browser's `Origin` header, or `Sec-Fetch-Site`) and send its body as `application/json`, which HTML forms cannot do. Behind a reverse proxy, forward the original `Host` header (or set `X-Forwarded-Host`).
+- **Redirect after sign-in.** `?next=` only accepts a path on this site; absolute URLs, `//host`, backslashes and control characters (such as the tab in `/%09/evil.example`, which browsers drop) fall back to `/`.
 
 Known limits, as this is a demo: sessions are stateless, so signing out clears the cookie but cannot revoke a copied token before it expires; there is no login rate limiting; and JSON-file storage is meant for a single small server, not for several instances at once.
 
@@ -145,8 +168,8 @@ Known limits, as this is a demo: sessions are stateless, so signing out clears t
 
 | Field | Notes |
 | --- | --- |
-| `id` | `R-0001`, assigned by the server |
-| `firstName`, `middleName`, `lastName`, `suffix` | letters, spaces, `.`, `'` and `-`; suffix is one of Jr., Sr., II–V |
+| `id` | `R-0001`, assigned by the server and never reused, even after a delete |
+| `firstName`, `middleName`, `lastName`, `suffix` | letters, spaces, `.`, `'`, `’` and `-`; suffix is one of Jr., Sr., II–V |
 | `sex` | `Male` or `Female` |
 | `birthdate` | `YYYY-MM-DD`, a real date, not in the future; age is calculated from it |
 | `civilStatus` | Single, Married, Widowed, Separated or Annulled |
@@ -163,6 +186,10 @@ Known limits, as this is a demo: sessions are stateless, so signing out clears t
 **Certificate** (`data/certificates.json`): `id`, `controlNo`, `type` (`clearance` or `residency`), `purpose`, `residentId` (set to `null` if the resident is later deleted), a `resident` snapshot of the printed details, `issuedAt`, and `issuedBy`.
 
 **User** (`data/users.json`): `id`, `username`, `name`, `role` (`admin` or `staff`), `passwordHash`.
+
+**Id counters** (`data/counters.json`): the last number handed out per id prefix, for example `{ "R-": 27, "HH-": 11 }`, so a deleted resident's or household's id is never given to someone else. Data saved without this file still works: the highest existing ids are recorded on the next change.
+
+A change that touches several files (for example a new resident who starts a household) writes every file to a temporary file first and only then renames them into place, so a failed write changes nothing. If the process stops between two renames, the next change repairs the links between households and residents (and unlinks certificates of deleted residents).
 
 The letterhead uses the placeholder "Barangay Sample, Butuan City" and placeholder official names, all set in `lib/constants.js`.
 
